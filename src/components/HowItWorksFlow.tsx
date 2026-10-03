@@ -1,201 +1,194 @@
 "use client";
 
 import Link from "next/link";
-import { faqExtended, faqHowItWorksCopy } from "@/lib/content";
-import { howWhy } from "@/lib/how-it-works";
+import { useState } from "react";
+import { faqExtended } from "@/lib/content";
+import { howSteps } from "@/lib/how-it-works";
 import { media } from "@/lib/media";
-import { FaqAccordion } from "./FaqAccordion";
-import { HowItWorksStickySteps } from "./HowItWorksStickySteps";
-import { Reveal } from "./Reveal";
 import { SiteImage } from "./SiteImage";
 
-export function HowItWorksFlow() {
+const ticker = [
+  "Licensed clinicians",
+  "U.S. pharmacy partners",
+  "Physician-directed care",
+  "Ongoing follow-up",
+];
+
+const careFor = [
+  "Weight management",
+  "Semaglutide",
+  "Tirzepatide",
+  "Physician review",
+  "Licensed pharmacy fulfillment",
+  "Ongoing follow-up",
+];
+
+function StartButton({
+  children,
+  className = "",
+}: {
+  children: string;
+  className?: string;
+}) {
   return (
-    <div>
-      <HowItWorksStickySteps />
+    <Link
+      href="/start"
+      className={`inline-flex items-center justify-center bg-[#F8F931] px-7 py-4 text-[12px] font-bold uppercase tracking-[0.075rem] text-[#0E0B20] transition-colors hover:bg-[#ecee2a] ${className}`}
+      style={{ borderRadius: 5 }}
+    >
+      {children}
+      <span className="ml-3 inline-block h-0 w-0 border-y-[5px] border-l-[7px] border-y-transparent border-l-[#0E0B20]" aria-hidden />
+    </Link>
+  );
+}
 
-      {/* Care path — clear numbered steps */}
-      <section className="bg-cloud py-16 sm:py-20 lg:py-24">
-        <div className="shell">
-          <Reveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="label-caps">Care path</p>
-              <h2 className="mt-3 font-[family-name:var(--font-dm-sans)] text-[clamp(1.85rem,4.5vw,2.75rem)] font-light leading-[1.1] tracking-[-0.03em] text-midnight">
-                From first intake to ongoing care
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-[15px] font-light leading-relaxed text-forest sm:text-[16px]">
-                Four accountable steps — structured for clarity, safety, and licensed-provider
-                oversight. Completing intake does not guarantee a prescription.
-              </p>
-            </div>
-          </Reveal>
+export function HowItWorksFlow() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const tickerLoop = [...ticker, ...ticker];
 
-          <ol className="mt-10 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                n: "1",
-                title: "Share your clinical picture",
-                body: "Complete a secure intake so review starts with your history and goals — not a sales quiz.",
-              },
-              {
-                n: "2",
-                title: "Licensed-provider review",
-                body: "An independent clinician evaluates fit, orders labs when indicated, and decides next steps.",
-              },
-              {
-                n: "3",
-                title: "Pharmacy when prescribed",
-                body: "If treatment is appropriate, medication is prepared through licensed U.S. pharmacies.",
-              },
-              {
-                n: "4",
-                title: "Ongoing follow-through",
-                body: "Stay connected with your care team so dosing and follow-up remain accountable over time.",
-              },
-            ].map((step, i) => (
-              <Reveal key={step.n} delayMs={i * 70} as="li">
-                <article className="flex h-full flex-col rounded-[16px] border border-mist bg-white p-6 sm:p-7">
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-sage font-[family-name:var(--font-dm-sans)] text-[14px] font-medium text-white">
-                    {step.n}
-                  </span>
-                  <h3 className="mt-4 font-[family-name:var(--font-dm-sans)] text-[1.1rem] font-normal leading-snug tracking-[-0.01em] text-midnight sm:text-[1.15rem]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-[14px] font-light leading-relaxed text-forest sm:text-[15px]">
-                    {step.body}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </ol>
+  return (
+    <div className="bg-white text-[#0E0B20]">
+      <section className="relative flex min-h-[31.25rem] items-end overflow-hidden md:min-h-[45rem]">
+        <SiteImage
+          image={media.hero.mobile}
+          fill
+          priority
+          className="object-cover object-[center_18%] md:hidden"
+        />
+        <SiteImage
+          image={media.hero.desktop}
+          fill
+          priority
+          className="hidden object-cover object-[center_30%] md:block"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+        <div className="relative z-10 mx-auto w-full max-w-[59rem] px-5 pb-6 text-center md:pb-8">
+          <h1 className="font-[family-name:var(--font-dm-serif)] text-[2.125rem] leading-[1.05] font-normal text-white md:text-[4.25rem]">
+            How it works
+          </h1>
+          <p className="mx-auto mt-4 max-w-[36rem] text-[1.05rem] leading-snug font-medium text-white md:text-[1.35rem]">
+            Physician-led weight management. A clear intake, licensed review, and pharmacy fulfillment when prescribed.
+          </p>
+          <StartButton className="mt-6 w-full md:mt-8 md:w-auto md:min-w-[28.75rem]">
+            Start today
+          </StartButton>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <Reveal>
-          <h2 className="text-center text-[clamp(1.5rem,3.5vw,2rem)] font-normal tracking-tight text-midnight">
-            Why novimid
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {howWhy.map((item, i) => (
-            <Reveal
-              key={item.title}
-              delayMs={i * 70}
-              className="overflow-hidden rounded-[24px] border-[0.5px] border-mist bg-white"
-            >
-              <div className="media-frame relative aspect-[4/3]">
-                <SiteImage image={item.image} fill className="object-cover" />
-              </div>
-              <div className="p-5">
-                <h3 className="text-[1.05rem] font-normal text-midnight">{item.title}</h3>
-                <p className="mt-2 text-[14px] font-light leading-relaxed text-forest">
-                  {item.body}
-                </p>
-              </div>
-            </Reveal>
+      <div className="hiw-marquee" aria-hidden>
+        <div className="hiw-marquee__track md:hidden">
+          {tickerLoop.map((item, i) => (
+            <span className="hiw-marquee__item" key={`${item}-${i}`}>
+              {item}
+            </span>
           ))}
         </div>
+        <div className="hiw-marquee__row hidden md:flex">
+          {ticker.map((item) => (
+            <span className="hiw-marquee__item" key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="bg-white px-5 pt-12 pb-2 md:pt-16">
+        <h2 className="text-center font-[family-name:var(--font-dm-serif)] text-[2.5rem] leading-none font-normal md:text-[3.25rem]">
+          How it works
+        </h2>
       </section>
 
-      <section className="py-10">
-        <div className="shell">
-          <div className="overflow-hidden rounded-[24px] border border-mist bg-white sm:rounded-[28px]">
-            <div className="grid lg:grid-cols-2">
-              <div className="media-frame relative min-h-[240px] sm:min-h-[320px]">
-                <SiteImage
-                  image={media.lifestyle.physician}
-                  fill
-                  className="object-cover object-[center_30%]"
-                />
+      <section className="mx-auto max-w-[1385px] px-5 md:px-8">
+        {howSteps.map((step, index) => (
+          <article className="hiw-step" key={step.n}>
+            <div className="hiw-step__image">
+              <div className="relative aspect-[640/432] w-full overflow-hidden">
+                <SiteImage image={step.image} fill className="object-cover" />
               </div>
-              <div className="flex flex-col justify-center p-7 sm:p-10">
-                <p className="label-caps">Ongoing care</p>
-                <h2 className="mt-3 text-[clamp(1.4rem,3vw,1.85rem)] font-light tracking-tight text-midnight">
-                  Stay supported after you begin
-                </h2>
-                <ul className="mt-5 space-y-3">
-                  {[
-                    "Message your care team when questions come up",
-                    "Adjust your protocol when clinically appropriate",
-                    "Keep follow-up clear and accountable",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 text-[14px] font-light text-forest"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden />
-                      {item}
-                    </li>
+            </div>
+            <div className="hiw-step__label">
+              <span>Step {step.n}</span>
+            </div>
+            <div className="hiw-step__copy">
+              <h3 className="my-2.5 font-[family-name:var(--font-dm-serif)] text-[2rem] leading-[1.1] font-normal md:text-[2.8rem]">
+                {step.title} {step.titleItalic}
+              </h3>
+              <p className="my-2.5 text-[1.05rem] leading-snug font-medium">{step.body}</p>
+              {step.chips ? (
+                <ul className="hiw-step__checks">
+                  {step.chips.map((chip) => (
+                    <li key={chip}>{chip}</li>
                   ))}
                 </ul>
-                <Link
-                  href="/start"
-                  className="mt-7 inline-flex h-12 w-fit items-center justify-center rounded-full bg-sage px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#5F8165]"
-                >
-                  Start your protocol
-                </Link>
-              </div>
+              ) : null}
+              {index === 0 ? <StartButton>Get started</StartButton> : null}
             </div>
+          </article>
+        ))}
+        <div className="bg-white py-8 text-center md:py-12">
+          <StartButton className="w-full md:w-auto md:min-w-[18rem]">Start today</StartButton>
+        </div>
+      </section>
+
+      <section className="bg-white px-5 py-16 md:py-24">
+        <h2 className="mx-auto max-w-[40rem] text-center font-[family-name:var(--font-dm-serif)] text-[2.15rem] leading-[1.1] font-normal md:text-[3rem]">
+          Novimid includes care for
+        </h2>
+        <ul className="mx-auto mt-10 grid max-w-[56.25rem] grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3">
+          {careFor.map((item) => (
+            <li key={item} className="border-t border-[#0E0B20]/15 pt-4 text-[1.05rem] leading-snug">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 text-center">
+          <StartButton>Get started now</StartButton>
+        </div>
+      </section>
+
+      <section className="bg-[#F7F6F4] px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-[52rem]">
+          <h2 className="mb-8 text-center font-[family-name:var(--font-dm-serif)] text-[2.5rem] font-normal md:text-[3.25rem]">
+            FAQs
+          </h2>
+          <div className="border-t border-[#0E0B20]/20">
+            {faqExtended.map((item, i) => {
+              const open = openFaq === i;
+              return (
+                <div key={item.q} className="border-b border-[#0E0B20]/20">
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                    aria-expanded={open}
+                    onClick={() => setOpenFaq(open ? null : i)}
+                  >
+                    <span className="font-[family-name:var(--font-dm-serif)] text-[1.25rem] leading-snug md:text-[1.45rem]">
+                      {item.q}
+                    </span>
+                    <span className="text-[1.5rem] leading-none" aria-hidden>
+                      {open ? "–" : "+"}
+                    </span>
+                  </button>
+                  <div
+                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                    style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="max-w-[62ch] pb-5 text-[1rem] leading-relaxed font-light">{item.a}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <div className="shell grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-          <Reveal>
-            <h2 className="font-[family-name:var(--font-dm-serif)] text-[clamp(2rem,4vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.02em] text-midnight">
-              {faqHowItWorksCopy.title}
-            </h2>
-            <p className="mt-3.5 max-w-[34ch] text-[1.02rem] font-light leading-[1.65] text-forest">
-              {faqHowItWorksCopy.intro}
-            </p>
-            <Link
-              href="/faq"
-              className="mt-3.5 inline-flex text-[0.98rem] font-semibold text-midnight underline decoration-midnight/35 underline-offset-[3px] transition-colors hover:text-sage hover:decoration-current"
-            >
-              {faqHowItWorksCopy.link}
-            </Link>
-          </Reveal>
-          <Reveal delayMs={80}>
-            <FaqAccordion items={faqExtended} />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="overflow-hidden rounded-[28px] border-[0.5px] border-midnight sm:rounded-[36px]">
-        <div className="grid lg:grid-cols-2">
-          <div className="media-frame relative min-h-[260px] bg-midnight sm:min-h-[320px]">
-            <SiteImage
-              image={media.ctaPortrait}
-              fill
-              className="object-cover object-[center_20%]"
-            />
-          </div>
-          <div className="flex flex-col justify-center bg-midnight px-6 py-10 text-white sm:px-10">
-            <p className="label-caps !text-sage-mist">Begin care</p>
-            <h2 className="mt-3 text-[clamp(1.5rem,3vw,2rem)] font-light tracking-tight text-white">
-              Ready for a physician-led plan?
-            </h2>
-            <p className="mt-4 text-[15px] font-light leading-relaxed text-cloud">
-              Start intake. Meet your physician. Build a protocol around your labs.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/start"
-                className="btn-pill-primary inline-flex h-12 items-center justify-center rounded-full bg-sage px-6 text-[15px] font-normal text-[#FFFFFF]"
-              >
-                Start your protocol
-              </Link>
-              <Link
-                href="/treatments"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-white px-6 text-[15px] font-normal text-midnight"
-              >
-                Explore treatments
-              </Link>
-            </div>
-          </div>
-        </div>
+      <section className="bg-white px-5 py-20 text-center md:py-28">
+        <h2 className="mx-auto max-w-[18ch] font-[family-name:var(--font-dm-serif)] text-[2.4rem] leading-[1.05] font-normal md:text-[3.5rem]">
+          Start with a physician-led plan.
+        </h2>
+        <StartButton className="mt-8 w-full md:w-auto md:min-w-[22rem]">Start today</StartButton>
       </section>
     </div>
   );
