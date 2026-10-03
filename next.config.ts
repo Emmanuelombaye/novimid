@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const oneYear = "public, max-age=31536000, immutable";
-const oneHour = "public, max-age=3600, must-revalidate";
+const oneWeek = "public, max-age=604800, stale-while-revalidate=86400";
 
 const nextConfig: NextConfig = {
   images: {
@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/images/:path*",
-        headers: [{ key: "Cache-Control", value: oneHour }],
+        headers: [{ key: "Cache-Control", value: oneWeek }],
       },
       {
         source: "/brand/:path*",

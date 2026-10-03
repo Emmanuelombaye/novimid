@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { faqExtended } from "@/lib/content";
@@ -22,6 +23,103 @@ const careFor = [
   "Licensed pharmacy fulfillment",
   "Ongoing follow-up",
 ];
+
+const stepFrames: { src: string; alt: string; width: number; height: number; card: string; detail: string }[] = [
+  {
+    src: "/images/how-step3.jpg",
+    alt: "Adult completing a secure intake at home",
+    width: 1400,
+    height: 1050,
+    card: "Intake",
+    detail: "Started",
+  },
+  {
+    src: "/images/care-woman.jpg",
+    alt: "Adult ready for a clinician review",
+    width: 1200,
+    height: 1200,
+    card: "Eligibility",
+    detail: "In review",
+  },
+  {
+    src: "/images/how-care-experience.jpg",
+    alt: "Adult reviewing a personal care plan",
+    width: 1280,
+    height: 960,
+    card: "Clinician",
+    detail: "Assigned",
+  },
+  {
+    src: "/images/cta-band-care.jpg",
+    alt: "Care continuing after treatment begins",
+    width: 1400,
+    height: 933,
+    card: "Pharmacy",
+    detail: "If prescribed",
+  },
+  {
+    src: "/images/care-man.jpg",
+    alt: "Adult continuing follow-up",
+    width: 1200,
+    height: 1200,
+    card: "Follow-up",
+    detail: "Ongoing",
+  },
+];
+
+const leads = [
+  "Share your goals in a short intake.",
+  "Confirm eligibility and the next step.",
+  "A licensed clinician reviews your history.",
+  "Medication ships only when prescribed.",
+  "Care continues after delivery.",
+];
+
+function CheckIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
+      <rect x="1.2" y="1.2" width="19.6" height="19.6" rx="4" stroke="#0E0B20" strokeWidth="1.4" />
+      <path d="M6.2 11.2l3 3.1 6.6-6.8" stroke="#0E0B20" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function HowHero() {
+  const alt = media.howItWorks.desktop.alt;
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({
+    alt,
+    src: media.howItWorks.desktop.src,
+    width: media.howItWorks.desktop.width,
+    height: media.howItWorks.desktop.height,
+    quality: media.howItWorks.desktop.quality,
+    sizes: "100vw",
+  });
+  const {
+    props: { srcSet: mobile, ...rest },
+  } = getImageProps({
+    alt,
+    src: media.howItWorks.mobile.src,
+    width: media.howItWorks.mobile.width,
+    height: media.howItWorks.mobile.height,
+    quality: media.howItWorks.mobile.quality,
+    sizes: "100vw",
+  });
+
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={desktop} />
+      <source media="(max-width: 767px)" srcSet={mobile} />
+      <img
+        {...rest}
+        alt={alt}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+      />
+    </picture>
+  );
+}
 
 function StartButton({
   children,
@@ -49,19 +147,8 @@ export function HowItWorksFlow() {
   return (
     <div className="bg-white text-[#0E0B20]">
       <section className="relative flex min-h-[31.25rem] items-end overflow-hidden md:min-h-[45rem]">
-        <SiteImage
-          image={media.hero.mobile}
-          fill
-          priority
-          className="object-cover object-[center_18%] md:hidden"
-        />
-        <SiteImage
-          image={media.hero.desktop}
-          fill
-          priority
-          className="hidden object-cover object-[center_30%] md:block"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+        <HowHero />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/10" />
         <div className="relative z-10 mx-auto w-full max-w-[59rem] px-5 pb-6 text-center md:pb-8">
           <h1 className="font-[family-name:var(--font-dm-serif)] text-[2.125rem] leading-[1.05] font-normal text-white md:text-[4.25rem]">
             How it works
@@ -98,34 +185,67 @@ export function HowItWorksFlow() {
         </h2>
       </section>
 
-      <section className="mx-auto max-w-[1385px] px-5 md:px-8">
-        {howSteps.map((step, index) => (
-          <article className="hiw-step" key={step.n}>
-            <div className="hiw-step__image">
-              <div className="relative aspect-[640/432] w-full overflow-hidden">
-                <SiteImage image={step.image} fill className="object-cover" />
+      <section className="hiw-timeline mx-auto max-w-[1180px] px-5 md:px-8">
+        {howSteps.map((step, index) => {
+          const frame = stepFrames[index];
+          return (
+            <article className="hiw-step" key={step.n}>
+              <div className="hiw-step__photo">
+                <SiteImage
+                  image={{
+                    src: frame.src,
+                    alt: frame.alt,
+                    width: frame.width,
+                    height: frame.height,
+                    quality: 70,
+                    sizes: "(max-width: 768px) 92vw, 38vw",
+                  }}
+                  fill
+                  className="object-cover"
+                />
+                <div className="hiw-step__card">
+                  <div>
+                    <p className="text-[11px] leading-tight text-[#0E0B20]/70">{frame.card}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[13px] font-semibold">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#3D9A5F]" aria-hidden />
+                      {frame.detail}
+                    </p>
+                  </div>
+                  <svg width="36" height="22" viewBox="0 0 36 22" fill="none" aria-hidden>
+                    <circle cx="6" cy="14" r="3" fill="#E24B4B" />
+                    <circle cx="16" cy="9" r="3" fill="#3D9A5F" />
+                    <circle cx="28" cy="6" r="3" fill="#3D9A5F" />
+                  </svg>
+                </div>
               </div>
-            </div>
-            <div className="hiw-step__label">
-              <span>Step {step.n}</span>
-            </div>
-            <div className="hiw-step__copy">
-              <h3 className="my-2.5 font-[family-name:var(--font-dm-serif)] text-[2rem] leading-[1.1] font-normal md:text-[2.8rem]">
-                {step.title} {step.titleItalic}
-              </h3>
-              <p className="my-2.5 text-[1.05rem] leading-snug font-medium">{step.body}</p>
-              {step.chips ? (
-                <ul className="hiw-step__checks">
-                  {step.chips.map((chip) => (
-                    <li key={chip}>{chip}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {index === 0 ? <StartButton>Get started</StartButton> : null}
-            </div>
-          </article>
-        ))}
-        <div className="bg-white py-8 text-center md:py-12">
+              <div className="hiw-step__label">
+                <span>Step {step.n}</span>
+              </div>
+              <div className="hiw-step__copy">
+                <h3>
+                  {step.title} {step.titleItalic}
+                </h3>
+                <p className="hiw-step__lead">{leads[index]}</p>
+                {step.chips ? (
+                  <ul className="hiw-step__checks">
+                    {step.chips.map((chip) => (
+                      <li key={chip}>
+                        <CheckIcon />
+                        <span>{chip}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {index === 0 ? (
+                  <div className="mt-6">
+                    <StartButton>Get started</StartButton>
+                  </div>
+                ) : null}
+              </div>
+            </article>
+          );
+        })}
+        <div className="relative z-10 bg-white py-8 text-center md:py-12">
           <StartButton className="w-full md:w-auto md:min-w-[18rem]">Start today</StartButton>
         </div>
       </section>
@@ -146,35 +266,37 @@ export function HowItWorksFlow() {
         </div>
       </section>
 
-      <section className="bg-[#F7F6F4] px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-[52rem]">
-          <h2 className="mb-8 text-center font-[family-name:var(--font-dm-serif)] text-[2.5rem] font-normal md:text-[3.25rem]">
+      <section className="hiw-faq">
+        <SiteImage
+          image={{ ...media.about.californiaBand, quality: 70 }}
+          fill
+          className="object-cover"
+        />
+        <div className="hiw-faq__panel relative z-10">
+          <h2 className="font-[family-name:var(--font-dm-serif)] text-[2.75rem] leading-none font-normal md:text-[3.4rem]">
             FAQs
           </h2>
-          <div className="border-t border-[#0E0B20]/20">
+          <div className="mt-4 border-t border-[#0E0B20]">
             {faqExtended.map((item, i) => {
               const open = openFaq === i;
               return (
-                <div key={item.q} className="border-b border-[#0E0B20]/20">
+                <div key={item.q} className={`hiw-faq__item${open ? " is-open" : ""}`}>
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left"
                     aria-expanded={open}
                     onClick={() => setOpenFaq(open ? null : i)}
                   >
-                    <span className="font-[family-name:var(--font-dm-serif)] text-[1.25rem] leading-snug md:text-[1.45rem]">
+                    <span className="font-[family-name:var(--font-dm-serif)] text-[1.35rem] leading-snug md:text-[1.5rem]">
                       {item.q}
                     </span>
-                    <span className="text-[1.5rem] leading-none" aria-hidden>
-                      {open ? "–" : "+"}
-                    </span>
+                    <span className="hiw-faq__plus" aria-hidden />
                   </button>
                   <div
                     className="grid transition-[grid-template-rows] duration-300 ease-in-out"
                     style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
                   >
                     <div className="overflow-hidden">
-                      <p className="max-w-[62ch] pb-5 text-[1rem] leading-relaxed font-light">{item.a}</p>
+                      <p className="max-w-[68ch] pb-6 text-[1.05rem] leading-relaxed">{item.a}</p>
                     </div>
                   </div>
                 </div>

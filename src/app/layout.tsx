@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, DM_Serif_Display, Figtree } from "next/font/google";
+import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
@@ -24,12 +24,6 @@ const dmSerif = DM_Serif_Display({
   variable: "--font-dm-serif",
   subsets: ["latin"],
   weight: ["400"],
-});
-
-const figtree = Figtree({
-  variable: "--font-figtree",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -78,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${dmSerif.variable} ${figtree.variable} h-full`}
+      className={`${dmSans.variable} ${dmSerif.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-white text-midnight antialiased">
         {/* Site chrome: nav → page */}
