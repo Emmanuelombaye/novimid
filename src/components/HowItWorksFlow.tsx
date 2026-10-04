@@ -1,11 +1,11 @@
 "use client";
 
 import { getImageProps } from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { faqExtended } from "@/lib/content";
 import { howSteps } from "@/lib/how-it-works";
 import { media } from "@/lib/media";
+import { Button } from "./Button";
 import { SiteImage } from "./SiteImage";
 
 const ticker = [
@@ -78,8 +78,8 @@ const leads = [
 function CheckIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-      <rect x="1.2" y="1.2" width="19.6" height="19.6" rx="4" stroke="#0E0B20" strokeWidth="1.4" />
-      <path d="M6.2 11.2l3 3.1 6.6-6.8" stroke="#0E0B20" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="1.2" y="1.2" width="19.6" height="19.6" rx="4" stroke="#2C3A35" strokeWidth="1.4" />
+      <path d="M6.2 11.2l3 3.1 6.6-6.8" stroke="#2C3A35" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -129,14 +129,9 @@ function StartButton({
   className?: string;
 }) {
   return (
-    <Link
-      href="/start"
-      className={`inline-flex items-center justify-center bg-[#F8F931] px-7 py-4 text-[12px] font-bold uppercase tracking-[0.075rem] text-[#0E0B20] transition-colors hover:bg-[#ecee2a] ${className}`}
-      style={{ borderRadius: 5 }}
-    >
+    <Button href="/start" variant="sage" className={className}>
       {children}
-      <span className="ml-3 inline-block h-0 w-0 border-y-[5px] border-l-[7px] border-y-transparent border-l-[#0E0B20]" aria-hidden />
-    </Link>
+    </Button>
   );
 }
 
@@ -145,7 +140,7 @@ export function HowItWorksFlow() {
   const tickerLoop = [...ticker, ...ticker];
 
   return (
-    <div className="bg-white text-[#0E0B20]">
+    <div className="bg-white text-midnight">
       <section className="relative flex min-h-[31.25rem] items-end overflow-hidden md:min-h-[45rem]">
         <HowHero />
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/10" />
@@ -205,16 +200,16 @@ export function HowItWorksFlow() {
                 />
                 <div className="hiw-step__card">
                   <div>
-                    <p className="text-[11px] leading-tight text-[#0E0B20]/70">{frame.card}</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-[13px] font-semibold">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#3D9A5F]" aria-hidden />
+                    <p className="text-[11px] leading-tight text-midnight/70">{frame.card}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[13px] font-medium">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden />
                       {frame.detail}
                     </p>
                   </div>
                   <svg width="36" height="22" viewBox="0 0 36 22" fill="none" aria-hidden>
-                    <circle cx="6" cy="14" r="3" fill="#E24B4B" />
-                    <circle cx="16" cy="9" r="3" fill="#3D9A5F" />
-                    <circle cx="28" cy="6" r="3" fill="#3D9A5F" />
+                    <circle cx="6" cy="14" r="3" fill="#8BAE8C" />
+                    <circle cx="16" cy="9" r="3" fill="#6B8F71" />
+                    <circle cx="28" cy="6" r="3" fill="#2C3A35" />
                   </svg>
                 </div>
               </div>
@@ -256,7 +251,7 @@ export function HowItWorksFlow() {
         </h2>
         <ul className="mx-auto mt-10 grid max-w-[56.25rem] grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3">
           {careFor.map((item) => (
-            <li key={item} className="border-t border-[#0E0B20]/15 pt-4 text-[1.05rem] leading-snug">
+            <li key={item} className="border-t border-midnight/15 pt-4 text-[1.05rem] leading-snug">
               {item}
             </li>
           ))}
@@ -276,7 +271,7 @@ export function HowItWorksFlow() {
           <h2 className="font-[family-name:var(--font-dm-serif)] text-[2.75rem] leading-none font-normal md:text-[3.4rem]">
             FAQs
           </h2>
-          <div className="mt-4 border-t border-[#0E0B20]">
+          <div className="mt-4 border-t border-midnight">
             {faqExtended.map((item, i) => {
               const open = openFaq === i;
               return (
