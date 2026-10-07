@@ -15,12 +15,12 @@ type OrbitSlide =
 
 const ORBIT_SLIDES: OrbitSlide[] = [
   { id: "sema", kind: "product", src: "/images/orbit/vial-semaglutide.png", alt: "Semaglutide injectable solution vial" },
-  { id: "woman", kind: "lifestyle", src: "/images/orbit/life-woman.jpg", alt: "" },
-  { id: "tirz", kind: "product", src: "/images/orbit/vial-tirzepatide.jpg", alt: "Tirzepatide injectable solution vial" },
-  { id: "man", kind: "lifestyle", src: "/images/orbit/life-man.jpg", alt: "" },
-  { id: "pair", kind: "product", src: "/images/orbit/vials-pair.jpg", alt: "Semaglutide and Tirzepatide vials" },
+  { id: "woman", kind: "lifestyle", src: "/images/orbit/life-woman.png", alt: "" },
+  { id: "tirz", kind: "product", src: "/images/orbit/vial-tirzepatide.png", alt: "Tirzepatide injectable solution vial" },
+  { id: "man", kind: "lifestyle", src: "/images/orbit/life-man.png", alt: "" },
+  { id: "pair", kind: "product", src: "/images/orbit/vials-pair.png", alt: "Semaglutide and Tirzepatide vials" },
   { id: "logo", kind: "logo" },
-  { id: "couple", kind: "lifestyle", src: "/images/orbit/life-couple.jpg", alt: "" },
+  { id: "couple", kind: "lifestyle", src: "/images/orbit/life-couple.png", alt: "" },
   { id: "care-w", kind: "lifestyle", src: "/images/orbit/life-care-woman.jpg", alt: "" },
   { id: "why", kind: "lifestyle", src: "/images/orbit/life-why.jpg", alt: "" },
   { id: "care-m", kind: "lifestyle", src: "/images/orbit/life-care-man.jpg", alt: "" },
@@ -90,10 +90,6 @@ function LogoSlide({ active }: { active: boolean }) {
 export function HeroOrbitStage() {
   const [index, setIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const count = ORBIT_SLIDES.length;
-  const visible = reducedMotion
-    ? [index]
-    : [index, (index + 1) % count, (index - 1 + count) % count];
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -120,7 +116,6 @@ export function HeroOrbitStage() {
         <div className="hero-orbit-product hero-orbit-product--main">
           <div className="hero-orbit-slideshow" style={{ ["--orbit-fade-ms" as string]: `${FADE_MS}ms` }}>
             {ORBIT_SLIDES.map((slide, i) => {
-              if (!visible.includes(i)) return null;
               const active = i === index;
               return (
                 <div
@@ -136,10 +131,10 @@ export function HeroOrbitStage() {
                     <Image
                       src={slide.src}
                       alt={slide.alt}
-                      width={800}
-                      height={800}
+                      width={1024}
+                      height={1024}
                       className="hero-orbit-slide__img"
-                      sizes="(max-width: 639px) 280px, 520px"
+                      sizes="(max-width: 639px) 72vw, (max-width: 1023px) 40vw, min(520px, 42vw)"
                       priority={i === 0}
                     />
                   )}

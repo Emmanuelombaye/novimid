@@ -15,8 +15,8 @@ export type SiteImage = {
   sizes?: string;
 };
 
-const photoQ = 70;
-const heroQ = 70;
+const photoQ = 75;
+const heroQ = 78;
 
 export const media = {
   hero: {
@@ -40,25 +40,6 @@ export const media = {
     } satisfies SiteImage,
   },
 
-  howItWorks: {
-    desktop: {
-      src: "/images/how-hero-desktop.jpg",
-      alt: "Two adults starting physician-led weight management with Novimid",
-      width: 1280,
-      height: 720,
-      quality: 70,
-      sizes: "100vw",
-    } satisfies SiteImage,
-    mobile: {
-      src: "/images/how-hero-mobile.jpg",
-      alt: "Two adults starting physician-led weight management with Novimid",
-      width: 864,
-      height: 1152,
-      quality: 70,
-      sizes: "100vw",
-    } satisfies SiteImage,
-  },
-
   lifestyle: {
     physician: {
       src: "/images/how-care-experience.jpg",
@@ -66,7 +47,7 @@ export const media = {
       width: 1280,
       height: 960,
       position: "object-cover object-center",
-      quality: 72,
+      quality: 84,
       sizes: "(max-width: 1024px) 92vw, 50vw",
     } satisfies SiteImage,
   },
@@ -152,7 +133,7 @@ export const media = {
     alt: "Adult in soft morning light on a calm coastal path",
     width: 1280,
     height: 720,
-    quality: 72,
+    quality: 86,
     sizes: "100vw",
   } satisfies SiteImage,
 
@@ -161,7 +142,7 @@ export const media = {
     alt: "Adult walking through sunlit trees toward personal health goals",
     width: 1280,
     height: 720,
-    quality: 72,
+    quality: 86,
     sizes: "100vw",
   } satisfies SiteImage,
 
@@ -170,7 +151,7 @@ export const media = {
     alt: "Adult walking a quiet sunlit path through soft coastal greenery",
     width: 1280,
     height: 720,
-    quality: 72,
+    quality: 86,
     sizes: "100vw",
   } satisfies SiteImage,
 
@@ -180,7 +161,7 @@ export const media = {
       alt: "Adult looking toward coastal hills from a bright living space",
       width: 1280,
       height: 720,
-      quality: 72,
+      quality: 86,
       sizes: "100vw",
     } satisfies SiteImage,
     californiaBand: {
@@ -188,7 +169,7 @@ export const media = {
       alt: "Soft California coastal hills in morning light",
       width: 1280,
       height: 720,
-      quality: 72,
+      quality: 86,
       sizes: "100vw",
     } satisfies SiteImage,
     voiceBand: {
@@ -196,7 +177,7 @@ export const media = {
       alt: "Adult journaling at a bright kitchen table in morning light",
       width: 1280,
       height: 720,
-      quality: 72,
+      quality: 86,
       sizes: "100vw",
     } satisfies SiteImage,
   },
