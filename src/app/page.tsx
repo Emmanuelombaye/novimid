@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/home/Hero";
+import { HomeHero } from "@/components/HomeHero";
 import { Programs } from "@/components/home/Programs";
 import { Steps } from "@/components/home/Steps";
 import { HomeSections } from "@/components/HomeSections";
@@ -52,7 +52,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero families={families} />
+      <HomeHero />
       <Programs families={families} />
       <Steps />
       <HomeSections />
