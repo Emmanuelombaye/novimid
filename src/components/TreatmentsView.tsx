@@ -1,12 +1,32 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { faqItems } from "@/lib/content";
 import { media } from "@/lib/media";
 import { TreatmentsExplore } from "./TreatmentsExplore";
 import { CtaBand } from "./CtaBand";
 import type { ExploreTone } from "@/lib/treatmentsExplore";
+import type { Offer } from "@/lib/offers";
+import { IntakeLink, priceLine } from "./IntakeLink";
+
+/* Live VCO products by program tab (Semaglutide / Tirzepatide). */
+type Offers = Partial<Record<ExploreTone, Offer>>;
+const OffersContext = createContext<Offers>({});
+
+/** CTA for a program tab: that product's own VCO intake_url, or "Coming soon". */
+function OfferCta({ tone, className, children }: { tone: string; className: string; children: ReactNode }) {
+  const offers = useContext(OffersContext);
+  return (
+    <IntakeLink offer={offers[tone as ExploreTone]} className={className}>
+      {children}
+    </IntakeLink>
+  );
+}
+
+function OfferPrice({ tone, fallback }: { tone: string; fallback: string }) {
+  const offers = useContext(OffersContext);
+  return <>{priceLine(offers[tone as ExploreTone], fallback)}</>;
+}
 
 const IMG_PRODUCT = "/images/product-glp1-v2.png";
 const IMG_VIAL_A = "/images/icon-vial-a-v2.png";
@@ -87,7 +107,7 @@ const SEMA_PROTOCOL: ProtocolData = {
       body: "If prescribed, medication is dispensed by a licensed pharmacy partner. Compounded medications, when used, are not FDA-approved finished products.",
     },
   ],
-  ctaLink: "/start?treatment=semaglutide",
+  ctaLink: "semaglutide",
 };
 
 const TIRZ_PROTOCOL: ProtocolData = {
@@ -113,7 +133,7 @@ const TIRZ_PROTOCOL: ProtocolData = {
       body: "If prescribed, medication is dispensed by a licensed pharmacy partner. Compounded medications, when used, are not FDA-approved finished products.",
     },
   ],
-  ctaLink: "/start?treatment=tirzepatide",
+  ctaLink: "tirzepatide",
 };
 
 function RetroProtocol({ data }: { data: ProtocolData }) {
@@ -136,7 +156,7 @@ function RetroProtocol({ data }: { data: ProtocolData }) {
               <p className="tx-protocol-card__body">{card.body}</p>
             </article>
           ))}
-          <Link href={data.ctaLink} className="tx-protocol__cta">Start clinical intake</Link>
+          <OfferCta tone={data.ctaLink} className="tx-protocol__cta">Start clinical intake</OfferCta>
         </div>
       </div>
     </section>
@@ -228,7 +248,7 @@ const SEMA_CLINICAL: ClinicalData = {
       priceLine: "Program price disclosed at checkout · if prescribed",
       fineprint:
         "Completing intake does not guarantee a prescription. Product imagery is illustrative.",
-      ctaLink: "/start?treatment=semaglutide",
+      ctaLink: "semaglutide",
     },
   ],
 };
@@ -269,7 +289,7 @@ const TIRZ_CLINICAL: ClinicalData = {
       priceLine: "Program price disclosed at checkout · if prescribed",
       fineprint:
         "Completing intake does not guarantee a prescription. Product imagery is illustrative.",
-      ctaLink: "/start?treatment=tirzepatide",
+      ctaLink: "tirzepatide",
     },
   ],
 };
@@ -339,10 +359,10 @@ function RetroClinical({ data }: { data: ClinicalData }) {
                         </li>
                       ))}
                     </ul>
-                    <p className="mb-3 px-1 text-[13px] font-medium text-[#2c3a35]/70">{p.priceLine}</p>
-                    <Link href={p.ctaLink} className="tx-clinical__cta">
+                    <p className="mb-3 px-1 text-[13px] font-medium text-[#2c3a35]/70"><OfferPrice tone={p.ctaLink} fallback={p.priceLine} /></p>
+                    <OfferCta tone={p.ctaLink} className="tx-clinical__cta">
                       Start clinical intake
-                    </Link>
+                    </OfferCta>
                     <p className="mt-3 px-1 text-[11px] leading-relaxed text-[#2c3a35]/55">{p.fineprint}</p>
                   </div>
                 ) : null}
@@ -507,7 +527,7 @@ function RetroKnowall({
               </li>
             ))}
           </ul>
-          <Link href={ctaLink} className="tx-knowall__cta">Start clinical intake</Link>
+          <OfferCta tone={ctaLink} className="tx-knowall__cta">Start clinical intake</OfferCta>
         </div>
       </div>
     </section>
@@ -524,7 +544,7 @@ function SemaStack() {
       <RetroKnowall
         vialImg={IMG_PRODUCT}
         vialAlt="Illustrative Semaglutide program product photo"
-        ctaLink="/start?treatment=semaglutide"
+        ctaLink="semaglutide"
       />
     </>
   );
@@ -540,7 +560,7 @@ function TirzStack() {
       <RetroKnowall
         vialImg={IMG_PRODUCT}
         vialAlt="Illustrative Tirzepatide program product photo"
-        ctaLink="/start?treatment=tirzepatide"
+        ctaLink="tirzepatide"
         modifier="tx-knowall--tirzepatide"
       />
     </>
@@ -551,10 +571,13 @@ function TirzStack() {
    ROOT: TreatmentsView
 ───────────────────────────────────────────── */
 
-export function TreatmentsView() {
-  const [activeTab, setActiveTab] = useState<ExploreTone>("semaglutide");
+export function TreatmentsView({ offers }: { offers: Offers }) {
+  const tones = (["semaglutide", "tirzepatide"] as const).filter((t) => offers[t]);
+  const [activeTab, setActiveTab] = useState<ExploreTone>(tones[0] ?? "semaglutide");
+  const bothListed = tones.length === 2;
 
   return (
+    <OffersContext.Provider value={offers}>
     <div className="treatments-page">
       {/* ── Headline ───────────────────────────── */}
       <section className="bg-white pt-3 pb-4 sm:pt-4 sm:pb-5 lg:pt-4 lg:pb-5">
@@ -564,27 +587,34 @@ export function TreatmentsView() {
             <em className="font-semibold italic">reviewed by licensed providers.</em>
           </h1>
           <p className="mx-auto mt-4 max-w-[36rem] text-center text-[15px] font-light leading-relaxed text-neutral-900/70">
-            Compare Semaglutide and Tirzepatide below. Completing intake does not guarantee a prescription.
+            {bothListed ? "Compare Semaglutide and Tirzepatide below." : "Explore our programs below."} Completing intake does not guarantee a prescription.
           </p>
         </div>
       </section>
 
       {/* ── Explore (tabs + split hero) ────────── */}
+      {tones.length ? (
       <section className="bg-white overflow-x-clip pb-0 pt-0">
         <div className="mx-auto w-full max-w-[72rem] px-3 sm:px-5 lg:px-6">
-          <TreatmentsExplore activeTone={activeTab} onToneChange={setActiveTab} />
+          <TreatmentsExplore offers={offers} activeTone={activeTab} onToneChange={setActiveTab} />
         </div>
       </section>
+      ) : null}
 
       {/* ── Below-fold sections for active tab ── */}
       <div className="tx-stacks">
-        <div hidden={activeTab !== "semaglutide"}>
-          <SemaStack />
-        </div>
-        <div hidden={activeTab !== "tirzepatide"}>
-          <TirzStack />
-        </div>
+        {offers.semaglutide ? (
+          <div hidden={activeTab !== "semaglutide"}>
+            <SemaStack />
+          </div>
+        ) : null}
+        {offers.tirzepatide ? (
+          <div hidden={activeTab !== "tirzepatide"}>
+            <TirzStack />
+          </div>
+        ) : null}
       </div>
     </div>
+    </OffersContext.Provider>
   );
 }

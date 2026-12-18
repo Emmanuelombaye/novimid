@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
 import { brand } from "@/lib/content";
 import { media } from "@/lib/media";
+import { toMenu, type MenuProgram } from "@/lib/menu";
+import { getCatalog } from "@/lib/vco";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
     template: `%s · ${brand.displayName}`,
   },
   description:
-    "novimid connects eligible patients with independent U.S.-licensed clinicians for Semaglutide and Tirzepatide weight-management programs when clinically appropriate. Fulfillment through licensed pharmacy partners when prescribed.",
+    "novimid connects eligible patients with independent U.S.-licensed clinicians for weight-management programs when clinically appropriate. Fulfillment through licensed pharmacy partners when prescribed.",
   applicationName: brand.displayName,
   robots: { index: true, follow: true },
   openGraph: {
@@ -74,7 +76,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Header/footer program menus come from VCO. They are not critical, so a failed read
+  // leaves them empty rather than taking the page down.
+  let programs: MenuProgram[] = [];
+  try {
+    programs = toMenu((await getCatalog()).families);
+  } catch (err) {
+    console.error("VCO menu unavailable", err);
+  }
+
   return (
     <html
       lang="en"
@@ -82,9 +93,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-white text-midnight antialiased">
         {/* Site chrome: nav → page */}
-        <Header />
+        <Header programs={programs} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer programs={programs} />
         <MobileCTA />
       </body>
     </html>

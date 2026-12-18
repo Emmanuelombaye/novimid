@@ -4,13 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { brand } from "@/lib/content";
+import type { MenuProgram } from "@/lib/menu";
 import { FooterLegalBar } from "./FooterLegalBar";
 import { FooterTrustBadges } from "./FooterTrustBadges";
 
-const treatments = [
-  { href: "/treatments", title: "Semaglutide", sub: "Weight Management" },
-  { href: "/treatments", title: "Tirzepatide", sub: "Weight Management" },
-] as const;
 
 const company = [
   { href: "/about", label: "About us" },
@@ -39,7 +36,7 @@ const bottomLegal = [
   { href: "/policies/provider-network", label: "Provider Network" },
 ] as const;
 
-export function Footer() {
+export function Footer({ programs = [] }: { programs?: MenuProgram[] }) {
   const pathname = usePathname();
   if (pathname === "/start") return null;
 
@@ -75,16 +72,21 @@ export function Footer() {
           <div>
             <p className="label-caps">Treatments</p>
             <ul className="mt-3.5 space-y-3.5">
-              {treatments.map((item) => (
-                <li key={item.title}>
+              {programs.map((item) => (
+                <li key={item.href}>
                   <Link href={item.href} className="group block">
                     <span className="block text-[14px] font-light text-midnight transition-colors group-hover:text-sage">
-                      {item.title}
+                      {item.name}
                     </span>
-                    <span className="mt-0.5 block text-[12px] font-light text-fog">{item.sub}</span>
+                    <span className="mt-0.5 block text-[12px] font-light text-fog">{item.category} · from {item.from}</span>
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/treatments" className="text-[13px] font-light text-sage hover:underline">
+                  All treatments →
+                </Link>
+              </li>
             </ul>
           </div>
 

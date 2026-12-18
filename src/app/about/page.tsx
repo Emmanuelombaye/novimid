@@ -37,7 +37,7 @@ export default function AboutPage() {
             <div className="mx-auto max-w-2xl">
               <p className="type-body text-[16px] sm:text-[17px]">
                 Novimid is a technology platform that connects eligible patients with independent
-                U.S.-licensed clinicians for Semaglutide and Tirzepatide weight-management programs
+                U.S.-licensed clinicians for weight-management programs
                 when clinically appropriate. Completing intake does not guarantee a prescription.
               </p>
               <p className="type-body mt-5 text-[16px] sm:text-[17px]">

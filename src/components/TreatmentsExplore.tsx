@@ -1,15 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import {
   exploreCategories,
   type ExploreCategory,
   type ExploreTone,
 } from "@/lib/treatmentsExplore";
+import type { Offer } from "@/lib/offers";
+import { IntakeLink, priceLine } from "./IntakeLink";
 
 type Props = {
+  /** Live VCO products by program tab; a tab shows only when VCO lists its product. */
+  offers: Partial<Record<ExploreTone, Offer>>;
   /** Controlled active tone from parent page */
   activeTone?: ExploreTone;
   onToneChange?: (tone: ExploreTone) => void;
@@ -19,21 +22,24 @@ type Props = {
 
 /** Treatments explore — tabs + split hero */
 export function TreatmentsExplore({
+  offers,
   activeTone,
   onToneChange,
   onNovimidChange,
 }: Props) {
   const [internal, setInternal] = useState<ExploreTone>("semaglutide");
   const active = activeTone ?? internal;
-  const activeIndex = exploreCategories.findIndex((c) => c.id === active);
-  const cat =
-    exploreCategories.find((c) => c.id === active) ?? exploreCategories[0];
+  const categories = exploreCategories.filter((c) => offers[c.id]);
+  const activeIndex = categories.findIndex((c) => c.id === active);
+  const cat = categories.find((c) => c.id === active) ?? categories[0];
 
   function select(next: ExploreCategory) {
     if (activeTone === undefined) setInternal(next.id);
     onToneChange?.(next.id);
     onNovimidChange?.(next.novimidId);
   }
+
+  if (!cat) return null;
 
   return (
     <div className="treatments-explore explore-tabs-wrap mx-auto w-full max-w-[72rem]">
@@ -43,7 +49,7 @@ export function TreatmentsExplore({
         role="tablist"
         aria-label="Treatment categories"
       >
-        {exploreCategories.map((c) => {
+        {categories.map((c) => {
           const on = c.id === active;
           return (
             <button
@@ -76,13 +82,15 @@ export function TreatmentsExplore({
         })}
       </div>
 
-      <ExplorePane key={cat.id} cat={cat} />
+      <ExplorePane key={cat.id} cat={cat} offer={offers[cat.id]!} />
     </div>
   );
 }
 
-function ExplorePane({ cat }: { cat: ExploreCategory }) {
+function ExplorePane({ cat, offer }: { cat: ExploreCategory; offer: Offer }) {
   const hasProducts = Boolean(cat.products?.length);
+  // The product name patients see comes from VCO.
+  const products = (cat.products ?? []).map((p, i) => (i === 0 ? { ...p, name: offer.name } : p));
 
   return (
     <section
@@ -156,7 +164,7 @@ function ExplorePane({ cat }: { cat: ExploreCategory }) {
 
             {hasProducts ? (
               <div className="explore-hero-products my-[18px] mb-6 flex flex-row flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8">
-                {cat.products!.map((p) => (
+                {products.map((p) => (
                   <div key={p.name} className="explore-hero-product flex min-w-0 items-center gap-2">
                     <div
                       className="explore-hero-product-thumb relative aspect-square w-[34px] max-w-[34px] shrink-0 overflow-clip rounded-full"
@@ -243,15 +251,16 @@ function ExplorePane({ cat }: { cat: ExploreCategory }) {
                 </div>
               ) : (
                 <p className="mb-4 text-sm tracking-[-0.01em] text-neutral-900/55">
-                  Program price disclosed at checkout · if prescribed
+                  {priceLine(offer, "Program price disclosed at checkout · if prescribed")}
+                  {offer.video ? " · Includes a video visit" : ""}
                 </p>
               )}
-              <Link
-                href={`/start?treatment=${cat.novimidId}`}
+              <IntakeLink
+                offer={offer}
                 className={`explore-hero-cta explore-hero-cta--${cat.ctaTone} flex w-full items-center justify-center rounded-full border-2 border-[#2c3a35] px-6 py-4 text-base font-bold leading-none tracking-[-0.01em] shadow-[3px_4px_0_0_#2c3a35] transition-[transform,box-shadow] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_2px_0_0_#2c3a35]`}
               >
                 {cat.ctaLabel}
-              </Link>
+              </IntakeLink>
             </div>
           </div>
         </div>

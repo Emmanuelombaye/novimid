@@ -1,7 +1,7 @@
 export const whyPoints = [
   {
-    title: "One clear price",
-    body: "A single monthly figure per program, shown before you buy.",
+    title: "Clear prices",
+    body: "Every program option shows its price up front, before you start.",
   },
   {
     title: "No separate consultation charge",
@@ -35,28 +35,18 @@ export const whyIntro =
 /** Why novimid — plain benefit list adapted from transparent-pricing telehealth pattern. */
 export function WhyNovimidGrid() {
   return (
-    <div className="mx-auto mt-7 max-w-3xl sm:mt-8">
+    <div className="mx-auto mt-6 max-w-6xl">
       <p className="mx-auto max-w-xl text-center font-[family-name:var(--font-dm-sans)] text-[15px] font-light leading-relaxed text-forest sm:text-[16px]">
         {whyIntro}
       </p>
-      <ul className="mt-9 grid gap-3 sm:mt-10 sm:gap-3.5">
-        {whyPoints.map((item) => (
-          <li
-            key={item.title}
-            className="flex gap-4 rounded-[12px] border-[0.5px] border-mist bg-cloud/60 px-5 py-4 sm:gap-5 sm:px-6 sm:py-[1.15rem]"
-          >
-            <span
-              className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sage"
-              aria-hidden
-            />
-            <div>
-              <h3 className="font-[family-name:var(--font-dm-sans)] text-[16px] font-normal tracking-[-0.01em] text-midnight sm:text-[17px]">
-                {item.title}
-              </h3>
-              <p className="mt-1 font-[family-name:var(--font-dm-sans)] text-[14px] font-light leading-relaxed text-forest sm:text-[15px]">
-                {item.body}
-              </p>
-            </div>
+      <ul className="mt-10 grid overflow-hidden rounded-[20px] border-[0.5px] border-mist bg-mist sm:grid-cols-2 lg:grid-cols-4 [&>li]:bg-white" style={{ gap: "0.5px" }}>
+        {whyPoints.map((item, i) => (
+          <li key={item.title} className={`p-6 sm:p-7 ${i === 0 ? "sm:col-span-2 bg-cloud!" : ""}`}>
+            <span className="font-[family-name:var(--font-dm-serif)] text-[1.3rem] leading-none text-sage-light">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className="mt-3 text-[16px] font-normal tracking-[-0.01em] text-midnight sm:text-[17px]">{item.title}</h3>
+            <p className="mt-1.5 text-[14px] font-light leading-relaxed text-forest">{item.body}</p>
           </li>
         ))}
       </ul>

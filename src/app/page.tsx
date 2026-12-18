@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { HomeHero } from "@/components/HomeHero";
+import { Hero } from "@/components/home/Hero";
+import { Programs } from "@/components/home/Programs";
+import { Steps } from "@/components/home/Steps";
 import { HomeSections } from "@/components/HomeSections";
 import { brand } from "@/lib/content";
 import { media } from "@/lib/media";
+import { getCatalog } from "@/lib/vco";
 
 export const metadata: Metadata = {
   title: { absolute: `${brand.displayName} — ${brand.positioning}` },
   description:
-    "Clinician-guided telehealth weight-management programs. Semaglutide and Tirzepatide when clinically appropriate. Licensed U.S. pharmacy partners when prescribed. Completing intake does not guarantee a prescription.",
+    "Clinician-guided telehealth weight-management programs, prescribed only when clinically appropriate. Licensed U.S. pharmacy partners when prescribed. Completing intake does not guarantee a prescription.",
   alternates: { canonical: "/" },
   openGraph: {
     title: `${brand.displayName} — ${brand.positioning}`,
@@ -41,14 +44,17 @@ const jsonLd = {
   medicalSpecialty: "Telemedicine",
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { families } = await getCatalog();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomeHero />
+      <Hero families={families} />
+      <Programs families={families} />
+      <Steps />
       <HomeSections />
     </>
   );

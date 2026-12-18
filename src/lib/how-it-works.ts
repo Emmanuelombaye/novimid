@@ -16,7 +16,7 @@ export const howSteps: HowStep[] = [
     n: "01",
     title: "Start your",
     titleItalic: "intake",
-    body: "Share your goals and history in a short intake. Browse physician-directed weight management options — Semaglutide or Tirzepatide — so your care team can confirm whether treatment may be appropriate. Completing intake does not guarantee a prescription.",
+    body: "Share your goals and history in a short intake. Browse physician-directed weight-management programs so your care team can confirm whether treatment may be appropriate. Completing intake does not guarantee a prescription.",
     image: {
       src: "/images/how-step1.jpg",
       alt: "Personalized protocol vials representing treatment options",
@@ -25,7 +25,7 @@ export const howSteps: HowStep[] = [
       quality: 75,
       sizes: "(max-width: 1024px) 92vw, 50vw",
     },
-    chips: ["Semaglutide", "Tirzepatide", "Weight Management"],
+    chips: ["Weight Management", "Once-weekly", "Clinician-led"],
     callout: {
       value: "Physician-first",
       label: "Care begins with clinical fit — not a template checkout.",
